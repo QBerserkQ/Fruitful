@@ -53,6 +53,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/register", "/api/auth/login", "/api/auth/refresh").permitAll()
 
                         .requestMatchers("/api/conversations/**").authenticated()
+                        .requestMatchers("/api/habits/**").authenticated()
 
                         .requestMatchers("/api/users/**").authenticated()
                         .anyRequest().authenticated()

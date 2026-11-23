@@ -1,12 +1,13 @@
 import { useState } from "react";
 import {NavLink} from "react-router-dom";
-import {Home, Menu, MessageCircle, Newspaper, Settings, X} from "lucide-react";
+import {Home, Menu, MessageCircle, Newspaper, Settings, X, Mountain} from "lucide-react";
 
 
 const navItems = [
     { to: "/feed", label: "Feed", icon:  Newspaper},
     { to: "/", label: "Home", icon: Home },
     { to: "/chats", label: "Messages", icon: MessageCircle },
+    { to: "/habits", label: "Habits", icon: Mountain },
     { to: "/settings", label: "Settings", icon: Settings },
 ];
 
