@@ -83,3 +83,25 @@ export interface PageResponse<T> {
     totalElements: number;
     hasNext: boolean;
 }
+
+export interface Habit {
+    id: number;
+    title: string;
+    description: string | null;
+    sourcePostId: number | null;
+    checkedInToday: boolean;
+    currentStreak: number;
+    longestStreak: number;
+    createdAt: string;
+}
+
+export interface CreateHabitRequest {
+    title: string;
+    description?: string;
+    sourcePostId?: number;
+}
+
+export interface UpdateHabitRequest {
+    title?: string;
+    description?: string;
+}
