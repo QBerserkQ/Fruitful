@@ -10,6 +10,6 @@ public class TestcontainersConfig {
     @Bean
     @ServiceConnection
     PostgreSQLContainer<?> postgres() {
-        return new PostgreSQLContainer<>("postgres:16-alpine"); // версию возьми как в docker-compose
+        return new PostgreSQLContainer<>("postgres:16-alpine");
     }
 }

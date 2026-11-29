@@ -6,11 +6,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
-import org.testcontainers.junit.jupiter.Testcontainers;
+import volodea.fruitful.TestcontainersConfig;
 import volodea.fruitful.entity.Post;
 import volodea.fruitful.entity.Role;
 import volodea.fruitful.entity.User;
@@ -21,8 +22,8 @@ import java.time.ZoneOffset;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest
-@Testcontainers
 @ActiveProfiles("test")
+@Import(TestcontainersConfig.class)
 @Transactional
 class PostRepositoryTest {
 
@@ -36,8 +37,6 @@ class PostRepositoryTest {
 
     @BeforeEach
     void setUp() {
-        postRepository.deleteAll();
-
         author = newUser("author");
         other = newUser("other");
     }
