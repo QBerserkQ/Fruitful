@@ -2,6 +2,7 @@ import { useState } from "react";
 import HabitForm from "../components/habits/HabitForm";
 import HabitList from "../components/habits/HabitList";
 import { useHabits } from "../hooks/useHabits";
+import type { Habit } from "../api/types";
 
 export default function HabitsPage() {
     const {
@@ -10,6 +11,7 @@ export default function HabitsPage() {
         error,
         pendingIds,
         toggleCheckIn,
+        togglePin,
         createHabit,
         updateHabit,
         archiveHabit,
@@ -20,6 +22,8 @@ export default function HabitsPage() {
     const [editingId, setEditingId] = useState<number | null>(null);
     const [actionError, setActionError] = useState<string | null>(null);
 
+    const pinnedCount = habits.filter((h) => h.pinPosition != null).length;
+
     async function handleArchive(habit: { id: number; title: string }) {
         if (!window.confirm(`Archive "${habit.title}"?`)) return;
         try {
@@ -27,6 +31,15 @@ export default function HabitsPage() {
             await archiveHabit(habit.id);
         } catch (e) {
             setActionError(e instanceof Error ? e.message : "Could not archive habit");
+        }
+    }
+
+    async function handleTogglePin(habit: Habit) {
+        try {
+            setActionError(null);
+            await togglePin(habit);
+        } catch (e) {
+            setActionError(e instanceof Error ? e.message : "Could not update pin");
         }
     }
 
@@ -70,7 +83,9 @@ export default function HabitsPage() {
                 error={error}
                 pendingIds={pendingIds}
                 editingId={editingId}
+                canPin={pinnedCount < 2}
                 onToggle={toggleCheckIn}
+                onTogglePin={handleTogglePin}
                 onEdit={(h) => {
                     setCreating(false);
                     setEditingId(h.id);

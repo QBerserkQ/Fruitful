@@ -31,6 +31,9 @@ public interface HabitCheckInRepository extends JpaRepository<HabitCheckIn, Long
             nativeQuery = true)
     void insertIfAbsent(@Param("habitId") Long habitId, @Param("date") LocalDate date);
 
+    List<HabitCheckIn> findByHabit_IdInAndCheckDateBetween(
+            Collection<Long> habitIds, LocalDate from, LocalDate to);
+
     interface CheckInDate {
         Long getHabitId();
         LocalDate getCheckDate();

@@ -4,9 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import volodea.fruitful.dto.habits.CreateHabitRequest;
-import volodea.fruitful.dto.habits.HabitResponse;
-import volodea.fruitful.dto.habits.UpdateHabitRequest;
+import volodea.fruitful.dto.habits.*;
 import volodea.fruitful.entity.Habit;
 import volodea.fruitful.entity.Post;
 import volodea.fruitful.entity.User;
@@ -19,6 +17,7 @@ import volodea.fruitful.repository.UserRepository;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.time.YearMonth;
 import java.time.ZoneOffset;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -110,6 +109,49 @@ public class HabitService {
         habitCheckInRepository.deleteByHabitIdAndDate(habitId, date);
     }
 
+    @Transactional
+    public void pinHabit(Long userId, Long habitId, Integer position) {
+        Habit habit = habitRepository.findByIdAndUser_IdAndArchivedAtIsNull(habitId, userId)
+                .orElseThrow(() -> new HabitNotFoundException("Habit not found :("));
+
+        Short newPosition = position == null ? null : position.shortValue();
+
+        if(Objects.equals(habit.getPinPosition(), newPosition)) {
+            return;
+        }
+
+        if (newPosition != null) {
+            habitRepository.clearPin(userId, newPosition);
+        }
+        habit.setPinPosition(newPosition);
+    }
+
+    @Transactional(readOnly = true)
+    public PinnedHabitsResponse getPinnedHabits(Long userId, YearMonth month) {
+        List<Habit> habits = habitRepository
+                .findByUser_IdAndPinPositionIsNotNullAndArchivedAtIsNullOrderByPinPosition(userId);
+
+        Map<Long, List<Integer>> daysByHabit = new HashMap<>();
+        if (!habits.isEmpty()) {
+            List<Long> ids = habits.stream().map(Habit::getId).toList();
+            habitCheckInRepository
+                    .findByHabit_IdInAndCheckDateBetween(ids, month.atDay(1), month.atEndOfMonth())
+                    .forEach(c -> daysByHabit
+                            .computeIfAbsent(c.getHabit().getId(), k -> new ArrayList<>())
+                            .add(c.getCheckDate().getDayOfMonth()));
+        }
+
+        List<PinnedHabitResponse> result = habits.stream()
+                .map(h -> new PinnedHabitResponse(
+                        h.getId(),
+                        h.getTitle(),
+                        h.getPinPosition(),
+                        daysByHabit.getOrDefault(h.getId(), List.of()).stream().sorted().toList()))
+                .toList();
+
+        return new PinnedHabitsResponse(month.toString(), month.lengthOfMonth(), result);
+    }
+
     private Habit getOwnedActiveHabit(Long userId, Long habitId) {
         return habitRepository.findByIdAndUser_IdAndArchivedAtIsNull(habitId, userId)
                 .orElseThrow(() -> new HabitNotFoundException("Habit with id: " + habitId + " not found"));
@@ -125,6 +167,7 @@ public class HabitService {
                 , currentStreak(dates, today)
                 , longestStreak(dates)
                 , habit.getCreatedAt()
+                , habit.getPinPosition() == null ? null : habit.getPinPosition().intValue()
         );
     }
 

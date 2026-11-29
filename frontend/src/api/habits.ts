@@ -1,5 +1,5 @@
 import { authRequest } from "./client";
-import type { Habit, CreateHabitRequest, UpdateHabitRequest } from "./types";
+import type {Habit, CreateHabitRequest, UpdateHabitRequest, PinnedHabitsResponse} from "./types";
 import { toLocalDateString } from "../utils/date";
 
 export function apiGetHabits(date: string = toLocalDateString()) {
@@ -26,6 +26,19 @@ export function apiUpdateHabit(
 
 export function apiArchiveHabit(id: number) {
     return authRequest<void>(`/api/habits/${id}`, { method: "DELETE" });
+}
+
+export function apiGetPinnedHabits(userId: number, month: string) {
+    return authRequest<PinnedHabitsResponse>(
+        `/api/users/${userId}/habits/pinned?month=${month}`
+    );
+}
+
+export function apiPinHabit(habitId: number, position: 1 | 2 | null) {
+    return authRequest<void>(`/api/habits/${habitId}/pin`, {
+        method: 'PATCH',
+        body: JSON.stringify({ position }),
+    });
 }
 
 export function apiCheckIn(id: number, date: string = toLocalDateString()) {

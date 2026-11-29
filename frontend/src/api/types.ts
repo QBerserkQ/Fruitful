@@ -19,6 +19,7 @@ export interface RegisterRequest {
 }
 
 export interface User {
+    id: number;
     email: string;
     username: string;
     role: string;
@@ -93,6 +94,7 @@ export interface Habit {
     currentStreak: number;
     longestStreak: number;
     createdAt: string;
+    pinPosition: number | null;
 }
 
 export interface CreateHabitRequest {
@@ -104,4 +106,17 @@ export interface CreateHabitRequest {
 export interface UpdateHabitRequest {
     title?: string;
     description?: string;
+}
+
+export interface PinnedHabit {
+    id: number;
+    title: string;
+    position: number;
+    checkedDays: number[];
+}
+
+export interface PinnedHabitsResponse {
+    month: string;
+    daysInMonth: number;
+    habits: PinnedHabit[];
 }

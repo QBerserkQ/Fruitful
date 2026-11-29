@@ -40,4 +40,7 @@ public class Habit {
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private OffsetDateTime createdAt;
+
+    @Column(name = "pin_position")
+    private Short pinPosition;
 }

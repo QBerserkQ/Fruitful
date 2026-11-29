@@ -10,5 +10,6 @@ public record HabitResponse(
         boolean checkedInToday,
         int currentStreak,
         int longestStreak,
-        OffsetDateTime createdAt
+        OffsetDateTime createdAt,
+        Integer pinPosition
 ) {}

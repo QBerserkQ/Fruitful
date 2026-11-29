@@ -1,6 +1,6 @@
 import type { Habit } from "../../api/types";
 import HabitCard from "./HabitCard";
-import HabitForm, {type HabitFormValues} from "./HabitForm.tsx";
+import HabitForm, { type HabitFormValues } from "./HabitForm.tsx";
 
 interface Props {
     habits: Habit[];
@@ -8,7 +8,9 @@ interface Props {
     error: string | null;
     pendingIds: Set<number>;
     editingId: number | null;
+    canPin: boolean;                       // new
     onToggle: (habit: Habit) => void;
+    onTogglePin: (habit: Habit) => void;   // new
     onEdit: (habit: Habit) => void;
     onCancelEdit: () => void;
     onUpdate: (id: number, values: HabitFormValues) => Promise<void>;
@@ -22,7 +24,9 @@ export default function HabitList({
                                       error,
                                       pendingIds,
                                       editingId,
+                                      canPin,
                                       onToggle,
+                                      onTogglePin,
                                       onEdit,
                                       onCancelEdit,
                                       onUpdate,
@@ -64,7 +68,9 @@ export default function HabitList({
                             key={habit.id}
                             habit={habit}
                             pending={pendingIds.has(habit.id)}
+                            canPin={canPin}
                             onToggle={onToggle}
+                            onTogglePin={onTogglePin}
                             onEdit={onEdit}
                             onArchive={onArchive}
                         />

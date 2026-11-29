@@ -4,6 +4,7 @@ import {
     apiCheckIn,
     apiCreateHabit,
     apiGetHabits,
+    apiPinHabit,
     apiUndoCheckIn,
     apiUpdateHabit,
 } from "../api/habits";
@@ -67,6 +68,35 @@ export function useHabits() {
         [pendingIds, load]
     );
 
+    // pin if the habit is not pinned (takes a free slot), unpin if it is.
+    // Errors propagate so the page can show them.
+    const togglePin = useCallback(
+        async (habit: Habit) => {
+            if (pendingIds.has(habit.id)) return;
+
+            let position: 1 | 2 | null = null;
+            if (habit.pinPosition == null) {
+                const taken = habits.map((h) => h.pinPosition);
+                const freeSlot = ([1, 2] as const).find((s) => !taken.includes(s));
+                if (!freeSlot) return; // both slots are taken
+                position = freeSlot;
+            }
+
+            setPendingIds((prev) => new Set(prev).add(habit.id));
+            try {
+                await apiPinHabit(habit.id, position);
+                await load();
+            } finally {
+                setPendingIds((prev) => {
+                    const next = new Set(prev);
+                    next.delete(habit.id);
+                    return next;
+                });
+            }
+        },
+        [habits, pendingIds, load]
+    );
+
     // create/update/archive let errors propagate, so the form can show them
     const createHabit = useCallback(async (body: CreateHabitRequest) => {
         const created = await apiCreateHabit(body);
@@ -91,6 +121,7 @@ export function useHabits() {
         error,
         pendingIds,
         toggleCheckIn,
+        togglePin,
         createHabit,
         updateHabit,
         archiveHabit,

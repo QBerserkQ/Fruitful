@@ -5,3 +5,7 @@ export function toLocalDateString(d: Date = new Date()): string {
     const day = String(d.getDate()).padStart(2, "0");
     return `${year}-${month}-${day}`;
 }
+
+export function toLocalMonthString(d: Date = new Date()): string {
+    return toLocalDateString(d).slice(0, 7);
+}

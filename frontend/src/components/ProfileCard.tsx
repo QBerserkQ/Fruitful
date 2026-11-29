@@ -3,6 +3,7 @@ import { apiGetMyPosts } from "../api/posts.ts";
 import { useFeed } from "../hooks/useFeed.ts";
 import PostCard from "./posts/PostCard.tsx";
 import PostForm from "./posts/PostForm.tsx";
+import PinnedHabits from "./habits/PinnedHabits.tsx";
 
 interface ProfileCardProps {
     user: User;
@@ -41,6 +42,16 @@ export default function ProfileCard({ user }: ProfileCardProps) {
                 <span><b className="mr-1 text-lg text-gray-900">0</b>Subscribers</span>
                 <span><b className="mr-1 text-lg text-gray-900">0</b>Subscriptions</span>
             </div>
+
+            <section className="border-b px-6 py-4">
+                <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-gray-400">
+                    Habits
+                </h2>
+                <PinnedHabits
+                    userId={user.id}
+                    emptyText="Pin up to 2 habits in the Habits tab to show them here."
+                />
+            </section>
 
             <PostForm onCreated={prependPost} />
 

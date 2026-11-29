@@ -1,10 +1,13 @@
 import type { Habit } from "../../api/types";
+import { PinButton } from "./PinButton";
 
 interface Props {
     habit: Habit;
     pending: boolean;
+    canPin: boolean;                       // new
     onToggle: (habit: Habit) => void;
-    onEdit: (habit: Habit) => void;      // new
+    onTogglePin: (habit: Habit) => void;   // new
+    onEdit: (habit: Habit) => void;
     onArchive: (habit: Habit) => void;
 }
 
@@ -12,7 +15,15 @@ function days(n: number) {
     return `${n} ${n === 1 ? "day" : "days"}`;
 }
 
-export default function HabitCard({ habit, pending, onToggle, onEdit, onArchive }: Props) {
+export default function HabitCard({
+                                      habit,
+                                      pending,
+                                      canPin,
+                                      onToggle,
+                                      onTogglePin,
+                                      onEdit,
+                                      onArchive,
+                                  }: Props) {
     return (
         <div className="flex items-center gap-4 rounded-2xl bg-white/80 p-4 shadow-sm">
             <button
@@ -41,7 +52,13 @@ export default function HabitCard({ habit, pending, onToggle, onEdit, onArchive 
                 </p>
             </div>
 
-            <div className="flex shrink-0 gap-1">
+            <div className="flex shrink-0 items-center gap-1">
+                <PinButton
+                    pinned={habit.pinPosition != null}
+                    position={habit.pinPosition}
+                    canPin={canPin}
+                    onToggle={() => onTogglePin(habit)}
+                />
                 <button
                     type="button"
                     aria-label="Edit habit"
@@ -59,7 +76,6 @@ export default function HabitCard({ habit, pending, onToggle, onEdit, onArchive 
                     Archive
                 </button>
             </div>
-
         </div>
     );
 }

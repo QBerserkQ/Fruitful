@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import volodea.fruitful.config.security.CustomUserDetails;
 import volodea.fruitful.dto.habits.CreateHabitRequest;
 import volodea.fruitful.dto.habits.HabitResponse;
+import volodea.fruitful.dto.habits.PinHabitRequest;
 import volodea.fruitful.dto.habits.UpdateHabitRequest;
 import volodea.fruitful.service.HabitService;
 
@@ -65,6 +66,16 @@ public class HabitController {
             @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date
     ) {
         habitService.checkInHabit(principal.getId(), habitId, date);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/{id}/pin")
+    public ResponseEntity<Void> pinHabit(
+            @AuthenticationPrincipal CustomUserDetails principal,
+            @PathVariable Long id,
+            @Valid @RequestBody PinHabitRequest request
+    ){
+        habitService.pinHabit(principal.getId(), id, request.position());
         return ResponseEntity.noContent().build();
     }
 
