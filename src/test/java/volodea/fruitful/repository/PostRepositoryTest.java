@@ -36,6 +36,8 @@ class PostRepositoryTest {
 
     @BeforeEach
     void setUp() {
+        postRepository.deleteAll();
+
         author = newUser("author");
         other = newUser("other");
     }
