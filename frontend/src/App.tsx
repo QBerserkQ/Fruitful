@@ -12,6 +12,7 @@ import {ChatProvider} from "./chat/ChatProvider.tsx";
 import ChatsPage from "./pages/ChatsPage.tsx";
 import FeedPage from "./pages/FeedPage.tsx";
 import HabitsPage from "./pages/HabitsPage.tsx";
+import {UserProfilePage} from "./pages/UserProfilePage.tsx";
 
 function App() {
   return (
@@ -27,6 +28,7 @@ function App() {
                       <Route path="/" element={<DashboardPage />} />
                       <Route path="/chats" element={<ChatsPage />} />
                       <Route path="/chats/:conversationId" element={<ChatsPage />} />
+                      <Route path="/users/:id" element={<UserProfilePage />} />
                       <Route path="/habits" element={<HabitsPage />} />
 
                       <Route path="/feed" element={<FeedPage />}/>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { PostResponse } from "../../api/types.ts";
+import UserLink from "../UserLink.tsx";
 
 const PREVIEW_LENGTH = 500;
 
@@ -24,7 +25,9 @@ export default function PostCard({ post }: PostCardProps) {
                     🫐
                 </div>
                 <div>
-                    <p className="text-sm font-semibold text-gray-900">{post.author.username}</p>
+                    <p className="text-sm font-semibold text-gray-900">
+                        <UserLink userId={post.author.id} username={post.author.username} />
+                    </p>
                     <time className="text-xs text-gray-400" dateTime={post.createdAt}>
                         {new Date(post.createdAt).toLocaleString()}
                     </time>

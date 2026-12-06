@@ -120,3 +120,8 @@ export interface PinnedHabitsResponse {
     daysInMonth: number;
     habits: PinnedHabit[];
 }
+
+export interface UserProfile {
+    id: number;
+    username: string;
+}

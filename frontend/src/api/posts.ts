@@ -15,3 +15,13 @@ export function apiCreatePost(request: CreatePostRequest) {
 export function apiGetMyPosts(page:number, size: number) {
     return authRequest<PageResponse<PostResponse>>(`/api/posts/me?page=${page}&size=${size}`);
 }
+
+export function apiGetUserPosts(
+    userId: number,
+    page = 0,
+    size = 20
+): Promise<PageResponse<PostResponse>> {
+    return authRequest<PageResponse<PostResponse>>(
+        `/api/posts/user/${userId}?page=${page}&size=${size}`
+    );
+}
