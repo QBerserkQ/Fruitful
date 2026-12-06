@@ -1,4 +1,5 @@
 import {useChat} from "./useChat.ts";
+import UserLink from "../components/UserLink.tsx";
 
 interface Props {
     selectedId: number | null;
@@ -51,7 +52,7 @@ export function ChatList({selectedId, onSelect}: Props) {
                         </div>
                         <div className="min-w-0 flex-1">
                             <div className="flex justify-between gap-2">
-                                <span className="truncate font-medium">{c.partnerUsername}</span>
+                                <span className="truncate font-medium"><UserLink userId={c.partnerId} username={c.partnerUsername} /></span>
                                 <span className="shrink-0 text-xs text-gray-500">
                                     {formatTime(c.lastMessageAt ?? c.createdAt)}
                                 </span>

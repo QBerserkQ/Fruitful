@@ -52,13 +52,25 @@ public class PostService {
         return PageResponse.from(posts.map(this::toPostResponse));
     }
 
-    @Transactional(readOnly = true)
-    public PageResponse<PostResponse> getPostsByAuthor(Long authorId, int page, int size) {
+    private PageResponse<PostResponse> getPostsByAuthor(Long authorId, int page, int size) {
         Pageable pageable = toPageable(page, size);
 
         Page<Post> posts = postRepository.findByAuthor_IdOrderByCreatedAtDescIdDesc(authorId, pageable);
 
         return PageResponse.from(posts.map(this::toPostResponse));
+    }
+
+    @Transactional(readOnly = true)
+    public PageResponse<PostResponse> getMyPosts(Long authorId, int page, int size) {
+        return getPostsByAuthor(authorId, page, size);
+    }
+
+    @Transactional(readOnly = true)
+    public PageResponse<PostResponse> getUserPosts(Long authorId, int page, int size) {
+        if (!userRepository.existsById(authorId)) {
+            throw new UserNotFoundException("User not found");
+        }
+        return getPostsByAuthor(authorId, page, size);
     }
 
     private Pageable toPageable(int page, int size) {

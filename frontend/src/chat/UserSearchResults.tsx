@@ -4,6 +4,7 @@ import {apiCreateConversation} from "../api/chat.ts";
 import type {UserSummaryResponse} from "../api/types.ts";
 import {useUserSearch} from "../hooks/useUserSearch.ts";
 import {useChat} from "./useChat.ts";
+import UserLink from "../components/UserLink.tsx";
 
 interface Props {
     query: string;
@@ -63,7 +64,7 @@ export function UserSearchResults({query, onSelected}: Props) {
                                 disabled={creatingId !== null}
                                 className="w-full px-3 py-2 text-left hover:bg-black/5 disabled:opacity-50"
                             >
-                                {user.username}
+                                <UserLink userId={user.id} username={user.username} />
                             </button>
                         </li>
                     ))}

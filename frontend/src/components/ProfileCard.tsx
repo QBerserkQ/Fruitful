@@ -1,4 +1,4 @@
-import type { User } from "../api/types.ts";
+import type {UserProfile} from "../api/types.ts";
 import { apiGetMyPosts } from "../api/posts.ts";
 import { useFeed } from "../hooks/useFeed.ts";
 import PostCard from "./posts/PostCard.tsx";
@@ -6,11 +6,14 @@ import PostForm from "./posts/PostForm.tsx";
 import PinnedHabits from "./habits/PinnedHabits.tsx";
 
 interface ProfileCardProps {
-    user: User;
+    user: UserProfile;
+    email?: string;
+    isOwner: boolean;
+    fetchPosts: typeof apiGetMyPosts;
 }
 
-export default function ProfileCard({ user }: ProfileCardProps) {
-    const { posts, total, loading, error, hasNext, loadMore, prependPost } = useFeed(apiGetMyPosts);
+export default function ProfileCard({ user, email, isOwner, fetchPosts }: ProfileCardProps) {
+    const { posts, total, loading, error, hasNext, loadMore, prependPost } = useFeed(fetchPosts);
 
     return (
         <main className="flex min-h-[calc(100dvh-2rem)] flex-col overflow-hidden rounded-2xl border bg-white">
@@ -33,7 +36,7 @@ export default function ProfileCard({ user }: ProfileCardProps) {
                 </div>
                 <div className="pb-1">
                     <h1 className="text-2xl font-extrabold leading-tight">{user.username}</h1>
-                    <p className="text-sm text-gray-500">{user.email}</p>
+                    {email && <p className="text-sm text-gray-500">{email}</p>}
                 </div>
             </div>
 
@@ -49,11 +52,14 @@ export default function ProfileCard({ user }: ProfileCardProps) {
                 </h2>
                 <PinnedHabits
                     userId={user.id}
-                    emptyText="Pin up to 2 habits in the Habits tab to show them here."
+                    emptyText={isOwner
+                        ? "Pin up to 2 habits in the Habits tab to show them here."
+                        : "No pinned habits yet."
+                    }
                 />
             </section>
 
-            <PostForm onCreated={prependPost} />
+            {isOwner && <PostForm onCreated={prependPost}/>}
 
             <section className="flex-1 bg-gray-50 p-6">
                 <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-400">
@@ -79,7 +85,9 @@ export default function ProfileCard({ user }: ProfileCardProps) {
                 </div>
 
                 {!loading && !error && posts.length === 0 && (
-                    <p className="mt-6 text-center text-sm text-gray-400">No posts yet</p>
+                    <p className="mt-6 text-center text-sm text-gray-400">
+                        {isOwner ? "No posts yet" : "This user has no posts yet"}
+                    </p>
                 )}
 
                 {error && (

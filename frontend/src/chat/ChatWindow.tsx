@@ -4,6 +4,7 @@ import {ApiError} from "../api/client.ts";
 import type {MessageResponse} from "../api/types.ts";
 import {useChat} from "./useChat.ts";
 import {Link} from "react-router-dom";
+import UserLink from "../components/UserLink.tsx";
 
 const PAGE_SIZE = 30;
 const MAX_LENGTH = 2000;
@@ -153,7 +154,7 @@ export function ChatWindow({conversationId, partnerId, partnerUsername}: Props) 
                         <path d="M15 18l-6-6 6-6" />
                     </svg>
                 </Link>
-                <span className="truncate font-semibold">{partnerUsername}</span>
+                <span className="truncate font-semibold"><UserLink userId={partnerId} username={partnerUsername} /></span>
             </header>
 
             <div className="min-h-0 flex-1 space-y-2 overflow-y-auto p-4">

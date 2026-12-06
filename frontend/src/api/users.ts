@@ -1,4 +1,4 @@
-import type {RecommendedUser, User, UserSummaryResponse} from "./types.ts";
+import type {RecommendedUser, User, UserProfile, UserSummaryResponse} from "./types.ts";
 import { authRequest } from "./client";
 
 export async function getRecommendedUsers(): Promise<RecommendedUser[]> {
@@ -50,4 +50,8 @@ export function searchUsers(query: string) {
     return authRequest<UserSummaryResponse[]>(
         `/api/users/search?q=${encodeURIComponent(query)}`
     );
+}
+
+export function getUserProfile(id: number): Promise<UserProfile> {
+    return authRequest<UserProfile>(`/api/users/${id}`)
 }

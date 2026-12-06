@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import volodea.fruitful.config.security.CustomUserDetails;
 import volodea.fruitful.dto.habits.PinnedHabitsResponse;
 import volodea.fruitful.dto.user.ChangeUsernameRequest;
+import volodea.fruitful.dto.user.ProfileResponse;
 import volodea.fruitful.dto.user.UserResponse;
 import volodea.fruitful.dto.user.UserSummaryResponse;
 import volodea.fruitful.service.HabitService;
@@ -50,5 +51,10 @@ public class UserController {
             @RequestParam(required = false)
             @DateTimeFormat(pattern = "yyyy-MM") YearMonth month) {
         return habitService.getPinnedHabits(userId, month != null ? month : YearMonth.now());
+    }
+
+    @GetMapping("/{userId}")
+    public ProfileResponse getProfile(@PathVariable Long userId) {
+        return userService.getProfile(userId);
     }
 }

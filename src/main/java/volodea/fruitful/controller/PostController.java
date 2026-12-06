@@ -26,6 +26,15 @@ public class PostController {
         return postService.getFeed(page, size);
     }
 
+    @GetMapping("/user/{userId}")
+    public PageResponse<PostResponse> getUserPosts(
+            @PathVariable Long userId,
+            @RequestParam(defaultValue = "0") int page
+            , @RequestParam(defaultValue = "20") int size
+    ) {
+        return postService.getUserPosts(userId, page, size);
+    }
+
     @PostMapping
     public ResponseEntity<PostResponse> createPost(
             @AuthenticationPrincipal CustomUserDetails principal
@@ -41,6 +50,6 @@ public class PostController {
             , @RequestParam(defaultValue = "0") int page
             , @RequestParam(defaultValue = "20") int size
     ) {
-        return postService.getPostsByAuthor(principal.getId(), page, size);
+        return postService.getMyPosts(principal.getId(), page, size);
     }
 }
