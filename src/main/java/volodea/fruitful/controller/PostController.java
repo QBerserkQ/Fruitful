@@ -3,9 +3,11 @@ package volodea.fruitful.controller;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import volodea.fruitful.config.security.CustomUserDetails;
 import volodea.fruitful.dto.PageResponse;
 import volodea.fruitful.dto.post.CreatePostRequest;
@@ -51,5 +53,14 @@ public class PostController {
             , @RequestParam(defaultValue = "20") int size
     ) {
         return postService.getMyPosts(principal.getId(), page, size);
+    }
+
+    @PutMapping(path = "/{id}/image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<PostResponse> uploadImage(
+            @PathVariable Long id,
+            @RequestParam("image") MultipartFile image,
+            @AuthenticationPrincipal CustomUserDetails principal
+            ) {
+        return ResponseEntity.ok(postService.setImage(id, principal.getId(), image));
     }
 }
