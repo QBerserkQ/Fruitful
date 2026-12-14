@@ -1,7 +1,8 @@
 import { useState } from "react";
 import type { PostResponse } from "../../api/types.ts";
-import { resolveImageUrl } from "../../api/postImages.ts"; // ADAPT: the same file you import uploadPostImage from in PostForm
+import { resolveImageUrl } from "../../api/postImages.ts";
 import UserLink from "../UserLink.tsx";
+import PostImage from "./PostImage.tsx";
 
 const PREVIEW_LENGTH = 500;
 
@@ -49,12 +50,9 @@ export default function PostCard({ post }: PostCardProps) {
             )}
 
             {imageSrc && (
-                <img
-                    src={imageSrc}
-                    alt="Post attachment"
-                    loading="lazy"
-                    className="mt-3 max-h-96 w-full rounded-lg object-cover"
-                />
+                <div className="mt-3">
+                    <PostImage src={imageSrc} alt="Post attachment" />
+                </div>
             )}
         </article>
     );
