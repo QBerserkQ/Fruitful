@@ -1,6 +1,8 @@
 import { useState } from "react";
 import type { PostResponse } from "../../api/types.ts";
+import { resolveImageUrl } from "../../api/postImages.ts";
 import UserLink from "../UserLink.tsx";
+import PostImage from "./PostImage.tsx";
 
 const PREVIEW_LENGTH = 500;
 
@@ -17,6 +19,8 @@ export default function PostCard({ post }: PostCardProps) {
     const visibleText = isLong && !expanded
         ? chars.slice(0, PREVIEW_LENGTH).join("").trimEnd() + "…"
         : post.content;
+
+    const imageSrc = resolveImageUrl(post.imageUrl);
 
     return (
         <article className="rounded-2xl border bg-white p-4">
@@ -43,6 +47,12 @@ export default function PostCard({ post }: PostCardProps) {
                 >
                     {expanded ? "See less" : "See more"}
                 </button>
+            )}
+
+            {imageSrc && (
+                <div className="mt-3">
+                    <PostImage src={imageSrc} alt="Post attachment" />
+                </div>
             )}
         </article>
     );

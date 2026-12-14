@@ -75,6 +75,7 @@ export interface PostResponse {
     , content: string
     , createdAt: string
     , author: UserSummaryResponse
+    , imageUrl: string | null;
 }
 
 export interface PageResponse<T> {

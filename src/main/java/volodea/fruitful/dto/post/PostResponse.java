@@ -9,5 +9,6 @@ public record PostResponse(
         , String content
         , OffsetDateTime createdAt
         , UserSummaryResponse author
+        , String imageUrl
 ) {
 }

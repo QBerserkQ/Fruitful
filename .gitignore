@@ -42,3 +42,4 @@ out/
 frontend/.env.development
 
 .env
+uploads/

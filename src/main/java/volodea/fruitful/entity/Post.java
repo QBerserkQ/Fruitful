@@ -29,6 +29,9 @@ public class Post {
     @Column(nullable = false, updatable = false)
     private OffsetDateTime createdAt;
 
+    @Column(name = "image_key")
+    private String imageKey;
+
     @PrePersist
     void onCreate() {
         OffsetDateTime now = OffsetDateTime.now(ZoneOffset.UTC);
