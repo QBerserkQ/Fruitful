@@ -55,3 +55,11 @@ export function searchUsers(query: string) {
 export function getUserProfile(id: number): Promise<UserProfile> {
     return authRequest<UserProfile>(`/api/users/${id}`)
 }
+
+export function apiFollow(id: number) {
+    return authRequest<void>(`/api/users/${id}/follow`, {method: 'PUT'})
+}
+
+export function apiUnfollow(id: number) {
+    return authRequest<void>(`/api/users/${id}/follow`, {method: 'DELETE'})
+}

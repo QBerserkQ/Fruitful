@@ -4,15 +4,17 @@ import { useFeed } from "../hooks/useFeed.ts";
 import PostCard from "./posts/PostCard.tsx";
 import PostForm from "./posts/PostForm.tsx";
 import PinnedHabits from "./habits/PinnedHabits.tsx";
+import FollowStats from "./FollowStats.tsx";
 
 interface ProfileCardProps {
-    user: UserProfile;
+    user: Pick<UserProfile, "id" | "username">;
+    profile?: UserProfile;
     email?: string;
     isOwner: boolean;
     fetchPosts: typeof apiGetMyPosts;
 }
 
-export default function ProfileCard({ user, email, isOwner, fetchPosts }: ProfileCardProps) {
+export default function ProfileCard({ user, profile, email, isOwner, fetchPosts }: ProfileCardProps) {
     const { posts, total, loading, error, hasNext, loadMore, prependPost } = useFeed(fetchPosts);
 
     return (
@@ -42,8 +44,7 @@ export default function ProfileCard({ user, email, isOwner, fetchPosts }: Profil
 
             <div className="flex flex-wrap gap-x-6 gap-y-2 border-b px-6 py-4 text-sm text-gray-500">
                 <span><b className="mr-1 text-lg text-gray-900">{total}</b>Posts</span>
-                <span><b className="mr-1 text-lg text-gray-900">0</b>Subscribers</span>
-                <span><b className="mr-1 text-lg text-gray-900">0</b>Subscriptions</span>
+                <FollowStats key={user.id} userId={user.id} isOwner={isOwner} initial={profile} />
             </div>
 
             <section className="border-b px-6 py-4">

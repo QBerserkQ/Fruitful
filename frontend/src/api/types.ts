@@ -125,4 +125,7 @@ export interface PinnedHabitsResponse {
 export interface UserProfile {
     id: number;
     username: string;
+    followersCount: number;
+    followingCount: number;
+    followedByMe: boolean;
 }

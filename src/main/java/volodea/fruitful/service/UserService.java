@@ -10,10 +10,12 @@ import volodea.fruitful.dto.user.ChangeUsernameRequest;
 import volodea.fruitful.dto.user.ProfileResponse;
 import volodea.fruitful.dto.user.UserResponse;
 import volodea.fruitful.dto.user.UserSummaryResponse;
+import volodea.fruitful.entity.FollowId;
 import volodea.fruitful.entity.User;
 import volodea.fruitful.exception.UserAlreadyExistException;
 import volodea.fruitful.exception.UserNotFoundException;
 import volodea.fruitful.exception.UserWithEmailNotFoundException;
+import volodea.fruitful.repository.FollowRepository;
 import volodea.fruitful.repository.UserRepository;
 
 import java.util.List;
@@ -24,6 +26,7 @@ public class UserService {
     private final UserRepository userRepository;
     private static final int MIN_QUERY_LENGTH = 3;
     private static final int SEARCH_LIMIT = 10;
+    private final FollowRepository followRepository;
 
     public UserResponse getCurrentUser(String email) {
         User user = userRepository.findByEmail(email)
@@ -66,10 +69,18 @@ public class UserService {
                 .toList();
     }
 
-    public ProfileResponse getProfile(Long userId) {
-        User user = userRepository.findById(userId)
+    public ProfileResponse getProfile(Long currentUserId, Long profileId) {
+        User user = userRepository.findById(profileId)
                 .orElseThrow(() -> new UserNotFoundException("User not found"));
 
-        return new ProfileResponse(user.getId(), user.getUsername());
+        long followersCount = followRepository.countById_FolloweeId(profileId);
+        long followingCount = followRepository.countById_FollowerId(profileId);
+
+        return new ProfileResponse(
+                user.getId(),
+                user.getUsername(),
+                followersCount,
+                followingCount,
+                followRepository.existsById(new FollowId(currentUserId, profileId)));
     }
 }

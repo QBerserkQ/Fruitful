@@ -46,9 +46,9 @@ export const UserProfilePage = () => {
 
     if (isOwnProfile) return <Navigate to="/" replace />
     if (error) return <p>{error}</p>;
-    if (!user) return <p>Loading profile...</p>;
+    if (!user || user.id !== userId) return <p>Loading profile...</p>;
 
     return (
-        <ProfileCard key={userId} user={user} isOwner={false} fetchPosts={fetchPosts}/>
+        <ProfileCard key={userId} user={user} profile={user} isOwner={false} fetchPosts={fetchPosts}/>
     );
 };

@@ -53,8 +53,9 @@ public class UserController {
         return habitService.getPinnedHabits(userId, month != null ? month : YearMonth.now());
     }
 
-    @GetMapping("/{userId}")
-    public ProfileResponse getProfile(@PathVariable Long userId) {
-        return userService.getProfile(userId);
+    @GetMapping("/{profileId}")
+    public ProfileResponse getProfile(@PathVariable Long profileId,
+                                      @AuthenticationPrincipal CustomUserDetails details) {
+        return userService.getProfile(details.getId(), profileId);
     }
 }
