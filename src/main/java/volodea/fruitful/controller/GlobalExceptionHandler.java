@@ -92,6 +92,12 @@ public class GlobalExceptionHandler {
                 .body(new ErrorResponse(ex.getMessage(), 400, LocalDateTime.now()));
     }
 
+    @ExceptionHandler(SelfFollowException.class)
+    public ResponseEntity<ErrorResponse> handleSelfFollow(SelfFollowException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(new ErrorResponse(ex.getMessage(), 400, LocalDateTime.now()));
+    }
+
     @ExceptionHandler(MessagingException.class)
     public ResponseEntity<ErrorResponse> handleMessaging(MessagingException ex) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
